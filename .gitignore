@@ -1,0 +1,12 @@
+dotnetapp/Migrations
+
+README.md
+dotnetapp/WeatherForecast.cs
+
+dotnetapp/obj
+dotnetapp/bin
+angularapp
+
+Resort-Booking-Portal.sln
+
+# command to restore a git commit: git restore --source=<hash> dotnetapp
