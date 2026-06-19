@@ -4,31 +4,38 @@ import { Observable } from 'rxjs';
 import { Resort } from '../models/resort.model';
 import { environment } from '../../environments/environment';
 
+const API_V1 = '/api/v1';
+
 @Injectable({
   providedIn: 'root'
 })
 export class ResortService {
-  private readonly apiUrl: string = environment.apiUrl;
+  private readonly base: string = environment.apiUrl + API_V1;
 
   constructor(private http: HttpClient) {}
 
+  // POST /api/v1/Resorts
   addResort(resort: Resort): Observable<Resort> {
-    return this.http.post<Resort>(`${this.apiUrl}/api/resort`, resort);
+    return this.http.post<Resort>(`${this.base}/Resorts`, resort);
   }
 
+  // GET /api/v1/Resorts
   getAllResorts(): Observable<Resort[]> {
-    return this.http.get<Resort[]>(`${this.apiUrl}/api/resort`);
+    return this.http.get<Resort[]>(`${this.base}/Resorts`);
   }
 
+  // GET /api/v1/Resorts/{id}
   getResortById(resortId: number): Observable<Resort> {
-    return this.http.get<Resort>(`${this.apiUrl}/api/resort/${resortId}`);
+    return this.http.get<Resort>(`${this.base}/Resorts/${resortId}`);
   }
 
-  updateResort(id: number, resortDetails: Resort): Observable<Resort> {
-    return this.http.put<Resort>(`${this.apiUrl}/api/resort/${id}`, resortDetails);
+  // PUT /api/v1/Resorts/{id}
+  updateResort(id: number, resortDetails: Resort): Observable<void> {
+    return this.http.put<void>(`${this.base}/Resorts/${id}`, resortDetails);
   }
 
+  // DELETE /api/v1/Resorts/{id}
   deleteResort(resortId: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/api/resort/${resortId}`);
+    return this.http.delete<void>(`${this.base}/Resorts/${resortId}`);
   }
 }

@@ -7,17 +7,19 @@ import { jwtDecode } from 'jwt-decode';
 import { environment } from '../../environments/environment';
 
 const TOKEN_KEY = 'accessToken';
+const API_V1 = '/api/v1';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly apiUrl: string = environment.apiUrl;
+  private readonly base: string = environment.apiUrl + API_V1;
 
   constructor(private http: HttpClient) {}
 
+  // POST /api/v1/Users/login
   login(email: string, password: string): Observable<{ token: string }> {
-    return this.http.post<{ token: string }>(`${this.apiUrl}/api/login`, { email, password })
+    return this.http.post<{ token: string }>(`${this.base}/Users/login`, { email, password })
       .pipe(
         map(response => {
           if (response.token) {
@@ -29,8 +31,9 @@ export class AuthService {
       );
   }
 
+  // POST /api/v1/Users/register
   register(user: User): Observable<User> {
-    return this.http.post<User>(`${this.apiUrl}/api/register`, user)
+    return this.http.post<User>(`${this.base}/Users/register`, user)
       .pipe(catchError(this.handleError));
   }
 
@@ -44,7 +47,6 @@ export class AuthService {
     try {
       const decoded: { exp?: number } = jwtDecode(token);
       if (decoded.exp && decoded.exp * 1000 < Date.now()) {
-        // Token has expired — clean up and report as logged out
         this.logout();
         return false;
       }
@@ -83,8 +85,9 @@ export class AuthService {
     return allowedRoles.includes(this.getUserRole());
   }
 
+  // GET /api/v1/Users/{userId}
   getUserById(userId: number): Observable<User> {
-    return this.http.get<User>(`${this.apiUrl}/api/${userId}`)
+    return this.http.get<User>(`${this.base}/Users/${userId}`)
       .pipe(catchError(this.handleError));
   }
 

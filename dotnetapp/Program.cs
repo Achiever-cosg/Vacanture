@@ -36,12 +36,15 @@ builder.Services
     .Bind(builder.Configuration.GetSection(CorsOptions.SectionName))
     .Validate(o =>
     {
+        // In development, AllowAllOrigins bypasses the origin list requirement
+        if (o.AllowAllOrigins) return true;
+
         if (o.AllowedOrigins == null || o.AllowedOrigins.Length == 0)
             return false;
         if (Array.Exists(o.AllowedOrigins, x => x == "*"))
             return false;
         return true;
-    }, "Cors:AllowedOrigins must be non-empty and must not contain \"*\".")
+    }, "Cors:AllowedOrigins must be non-empty and must not contain \"*\" (use AllowAllOrigins:true in Development instead).")
     .ValidateOnStart();
 
 // ── Database ───────────────────────────────────────────────────────────────
@@ -62,14 +65,24 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("Spa", policy =>
     {
-        // Resolve AllowedOrigins at startup time from bound options
         var corsOpts = builder.Configuration
             .GetSection(CorsOptions.SectionName)
             .Get<CorsOptions>() ?? new CorsOptions();
 
-        policy.WithOrigins(corsOpts.AllowedOrigins)
-              .AllowAnyMethod()
-              .AllowAnyHeader();
+        if (corsOpts.AllowAllOrigins)
+        {
+            // Development convenience — allow any origin
+            policy.AllowAnyOrigin()
+                  .AllowAnyMethod()
+                  .AllowAnyHeader();
+        }
+        else
+        {
+            policy.WithOrigins(corsOpts.AllowedOrigins)
+                  .AllowAnyMethod()
+                  .AllowAnyHeader()
+                  .AllowCredentials();
+        }
     });
 });
 

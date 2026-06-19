@@ -28,11 +28,11 @@ export class CustomerViewBookingComponent implements OnInit, OnDestroy {
   getMyBookings(): void {
     const decoded = this.authService.decodeToken();
     if (!decoded) { return; }
-    const userId: any = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
+    const userId: number = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] as number;
     this.bookingService.getBookingsByUserId(userId)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (data) => { this.bookings = Array.isArray(data) ? data : [data]; },
+        next: (data) => { this.bookings = data; },
         error: (error) => console.error('Error fetching bookings:', error)
       });
   }

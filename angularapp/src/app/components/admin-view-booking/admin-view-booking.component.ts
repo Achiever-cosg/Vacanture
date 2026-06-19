@@ -3,7 +3,6 @@ import { Booking } from 'src/app/models/booking.model';
 import { BookingService } from 'src/app/services/booking.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-
 @Component({
   selector: 'app-admin-view-booking',
   templateUrl: './admin-view-booking.component.html',
@@ -31,13 +30,10 @@ export class AdminViewBookingComponent implements OnInit, OnDestroy {
   accept(bookingId: number): void {
     const booking = this.bookings.find(b => b.BookingId === bookingId);
     if (!booking) { return; }
-    const updated: Booking = { ...booking, Status: 'Accepted' };
-    this.bookingService.updateBooking(updated, bookingId)
+    this.bookingService.updateBookingStatus(bookingId, 'Accepted')
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => {
-          booking.Status = 'Accepted';
-        },
+        next: () => { booking.Status = 'Accepted'; },
         error: (error) => console.error('Error accepting booking:', error)
       });
   }
@@ -45,13 +41,10 @@ export class AdminViewBookingComponent implements OnInit, OnDestroy {
   reject(bookingId: number): void {
     const booking = this.bookings.find(b => b.BookingId === bookingId);
     if (!booking) { return; }
-    const updated: Booking = { ...booking, Status: 'Rejected' };
-    this.bookingService.updateBooking(updated, bookingId)
+    this.bookingService.updateBookingStatus(bookingId, 'Rejected')
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => {
-          booking.Status = 'Rejected';
-        },
+        next: () => { booking.Status = 'Rejected'; },
         error: (error) => console.error('Error rejecting booking:', error)
       });
   }
