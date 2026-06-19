@@ -1,0 +1,59 @@
+<div class="user-container">
+  <div class="user-box">
+    <h2>User Registration</h2>
+    <form (ngSubmit)="OnSubmit()" #registrationForm="ngForm" class="needs-validation" novalidate>
+
+      <div class="form-group mb-3">
+        <label for="userName">Username</label>
+        <input type="text" id="userName" name="userName" class="form-control"
+          [(ngModel)]="model.UserName" required
+          #userNameRef="ngModel"
+          [ngClass]="{'is-invalid': userNameRef.invalid && (userNameRef.dirty || userNameRef.touched)}">
+        <div class="invalid-feedback">Username is required.</div>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" class="form-control"
+          [(ngModel)]="model.Email" required
+          #emailRef="ngModel"
+          [ngClass]="{'is-invalid': emailRef.invalid && (emailRef.dirty || emailRef.touched)}">
+        <div class="invalid-feedback">A valid email is required.</div>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" class="form-control"
+          [(ngModel)]="model.Password" required minlength="8"
+          #passwordRef="ngModel"
+          [ngClass]="{'is-invalid': passwordRef.invalid && (passwordRef.dirty || passwordRef.touched)}">
+        <div class="invalid-feedback">Password must be at least 8 characters.</div>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" class="form-control"
+          [(ngModel)]="confirmPassword" required
+          #confirmRef="ngModel"
+          [ngClass]="{'is-invalid': confirmRef.dirty && confirmPassword !== model.Password}">
+        <div *ngIf="confirmRef.dirty && confirmPassword !== model.Password" class="invalid-feedback d-block">
+          Passwords do not match.
+        </div>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="mobileNumber">Mobile Number</label>
+        <input type="tel" id="mobileNumber" name="mobileNumber" class="form-control"
+          [(ngModel)]="model.MobileNumber"
+          pattern="[0-9]{10,15}">
+      </div>
+
+      <br>
+      <button type="submit" class="btn btn-primary"
+        [disabled]="registrationForm.invalid || confirmPassword !== model.Password">
+        Register
+      </button>
+    </form>
+    <a routerLink="/login" class="btn btn-link">Back to Login</a>
+  </div>
+</div>

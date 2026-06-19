@@ -1,0 +1,18 @@
+<div class="container mt-4">
+  <h2 class="text-center">Cancel Booking</h2>
+  <br>
+  <div class="card p-4 col-md-6 mx-auto">
+    <p>Are you sure you want to cancel this booking?</p>
+    <ul class="list-unstyled">
+      <li><strong>Address:</strong> {{ booking.Address }}</li>
+      <li><strong>No. of Persons:</strong> {{ booking.NoOfPersons }}</li>
+      <li><strong>From:</strong> {{ booking.FromDate | date:'dd-MM-yyyy' }}</li>
+      <li><strong>To:</strong> {{ booking.ToDate | date:'dd-MM-yyyy' }}</li>
+      <li><strong>Total Price:</strong> {{ booking.TotalPrice }}</li>
+    </ul>
+    <div class="d-flex gap-2 mt-3">
+      <button (click)="deleteConfirmation()" class="btn btn-danger">Yes, Cancel Booking</button>
+      <button (click)="cancel()" class="btn btn-secondary">Go Back</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<h1 class="text-center">My Bookings</h1>
+<br>
+<table class="table table-bordered">
+  <thead>
+    <tr class="align-middle">
+      <th class="text-center">S.No</th>
+      <th class="text-center">Resort Name</th>
+      <th class="text-center">Address</th>
+      <th class="text-center">No. of Persons</th>
+      <th class="text-center">From Date</th>
+      <th class="text-center">To Date</th>
+      <th class="text-center">Total Price</th>
+      <th class="text-center">Status</th>
+      <th class="text-center">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let m of bookings; let i = index">
+      <td class="text-center">{{ i + 1 }}</td>
+      <td class="text-center">{{ m.Resort?.ResortName }}</td>
+      <td class="text-center">{{ m.Address }}</td>
+      <td class="text-center">{{ m.NoOfPersons }}</td>
+      <td class="text-center">{{ m.FromDate | date:'dd-MM-yyyy' }}</td>
+      <td class="text-center">{{ m.ToDate | date:'dd-MM-yyyy' }}</td>
+      <td class="text-center">{{ m.TotalPrice }}</td>
+      <td class="text-center">{{ m.Status }}</td>
+      <td class="text-center">
+        <button (click)="deleteBooking(m.BookingId)" class="btn btn-danger btn-sm">Cancel</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

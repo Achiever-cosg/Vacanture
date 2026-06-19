@@ -1,0 +1,66 @@
+<div class="col-md-6 container">
+  <h2 class="text-center"><b>Edit Resort</b></h2>
+  <br>
+  <form #editResortForm="ngForm" (ngSubmit)="updateResort(editResortForm)">
+
+    <div class="form-group mb-3">
+      <label><b>Resort Name <span class="text-danger">*</span></b></label>
+      <input class="form-control" name="ResortName" required
+        [(ngModel)]="resortDetails.ResortName" #resortNameRef="ngModel"
+        [ngClass]="{'is-invalid': resortNameRef.invalid && (resortNameRef.dirty || resortNameRef.touched)}">
+      <div class="invalid-feedback">Resort Name is required.</div>
+    </div>
+
+    <div class="form-group mb-3">
+      <label><b>Resort Location <span class="text-danger">*</span></b></label>
+      <input class="form-control" name="ResortLocation" required
+        [(ngModel)]="resortDetails.ResortLocation" #resortLocRef="ngModel"
+        [ngClass]="{'is-invalid': resortLocRef.invalid && (resortLocRef.dirty || resortLocRef.touched)}">
+      <div class="invalid-feedback">Resort Location is required.</div>
+    </div>
+
+    <div class="form-group mb-3">
+      <label><b>Resort Description <span class="text-danger">*</span></b></label>
+      <textarea class="form-control" name="Description" required rows="3"
+        [(ngModel)]="resortDetails.Description" #resortDescRef="ngModel"
+        [ngClass]="{'is-invalid': resortDescRef.invalid && (resortDescRef.dirty || resortDescRef.touched)}"></textarea>
+      <div class="invalid-feedback">Resort Description is required.</div>
+    </div>
+
+    <div class="form-group mb-3">
+      <label><b>Resort Available Status <span class="text-danger">*</span></b></label>
+      <select class="form-control" name="ResortAvailableStatus" required
+        [(ngModel)]="resortDetails.ResortAvailableStatus" #statusRef="ngModel"
+        [ngClass]="{'is-invalid': statusRef.invalid && (statusRef.dirty || statusRef.touched)}">
+        <option value="">Select availability</option>
+        <option value="Available">Available</option>
+        <option value="Not Available">Not Available</option>
+      </select>
+      <div class="invalid-feedback">Please select availability status.</div>
+    </div>
+
+    <div class="form-group mb-3">
+      <label><b>Price <span class="text-danger">*</span></b></label>
+      <input class="form-control" name="Price" type="number" min="0" required
+        [(ngModel)]="resortDetails.Price" #priceRef="ngModel"
+        [ngClass]="{'is-invalid': priceRef.invalid && (priceRef.dirty || priceRef.touched)}">
+      <div class="invalid-feedback">Price is required.</div>
+    </div>
+
+    <div class="form-group mb-3">
+      <label><b>Capacity <span class="text-danger">*</span></b></label>
+      <input class="form-control" name="Capacity" type="number" min="1" required
+        [(ngModel)]="resortDetails.Capacity" #capacityRef="ngModel"
+        [ngClass]="{'is-invalid': capacityRef.invalid && (capacityRef.dirty || capacityRef.touched)}">
+      <div class="invalid-feedback">Capacity is required and must be at least 1.</div>
+    </div>
+
+    <br>
+    <div class="d-flex gap-2">
+      <button type="submit" [disabled]="editResortForm.invalid"
+        class="btn text-white" style="background-color: rgb(220, 46, 72);">Save Changes</button>
+      <a routerLink="/adminviewresort" class="btn btn-secondary">Cancel</a>
+    </div>
+    <br><br><br>
+  </form>
+</div>

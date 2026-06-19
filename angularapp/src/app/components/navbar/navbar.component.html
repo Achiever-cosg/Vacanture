@@ -1,0 +1,80 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/home">Resort Booking Portal</a>
+    <div class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/home">Home</a>
+        </li>
+
+        <ng-container *ngIf="!isLoggedIn()">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/register">Register</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/login">Login</a>
+          </li>
+        </ng-container>
+
+        <!-- Admin Links -->
+        <ng-container *ngIf="getRole() === 'Admin'">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Resorts
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+              <li><a class="dropdown-item" routerLink="/addresort">Add Resort</a></li>
+              <li><a class="dropdown-item" routerLink="/adminviewresort">View Resorts</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/adminviewbooking">View Bookings</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/adminviewreview">View Reviews</a>
+          </li>
+        </ng-container>
+
+        <!-- Customer Links -->
+        <ng-container *ngIf="getRole() === 'Customer'">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customerviewresort">Resorts</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/customerviewbooking">My Bookings</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="reviewDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Reviews
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="reviewDropdown">
+              <li><a class="dropdown-item" routerLink="/addreview">Add Review</a></li>
+              <li><a class="dropdown-item" routerLink="/customerviewreview">My Reviews</a></li>
+            </ul>
+          </li>
+        </ng-container>
+
+        <ng-container *ngIf="isLoggedIn()">
+          <li class="nav-item">
+            <a class="nav-link" role="button" (click)="openDialog()" style="cursor:pointer;">Logout</a>
+          </li>
+        </ng-container>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Logout Confirmation Modal -->
+<div id="logoutModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <p>Are you sure you want to logout?</p>
+    <div class="d-flex justify-content-center align-items-center gap-2">
+      <button class="btn btn-danger" (click)="logout()">Yes, Logout</button>
+      <button class="btn btn-secondary" (click)="closeDialog()">Cancel</button>
+    </div>
+  </div>
+</div>

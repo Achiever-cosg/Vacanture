@@ -1,0 +1,29 @@
+<div class="login-container">
+  <div class="login-box">
+    <h2>Login</h2>
+    <form (ngSubmit)="Login()" #loginForm="ngForm" class="needs-validation" novalidate>
+
+      <div class="form-group mb-3">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" class="form-control"
+          [(ngModel)]="newLogin.Email" required
+          #emailInput="ngModel"
+          [ngClass]="{'is-invalid': emailInput.invalid && (emailInput.dirty || emailInput.touched)}">
+        <div class="invalid-feedback">Please provide a valid email address.</div>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" class="form-control"
+          [(ngModel)]="newLogin.Password" required
+          #passwordInput="ngModel"
+          [ngClass]="{'is-invalid': passwordInput.invalid && (passwordInput.dirty || passwordInput.touched)}">
+        <div class="invalid-feedback">Please enter your password.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100"
+        [disabled]="loginForm.invalid">Login</button>
+    </form>
+    <p class="text-center mt-3">Not registered? <a routerLink="/register">Register here</a></p>
+  </div>
+</div>

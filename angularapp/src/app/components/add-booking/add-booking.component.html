@@ -1,0 +1,77 @@
+<h2 class="text-center"><b>Add Booking Details</b></h2>
+<br>
+<form class="form-container" #bookingForm="ngForm" (ngSubmit)="openDialog()">
+  <div class="form-group">
+    <label><b>Resort Name</b></label>
+    <input name="ResortName" id="ResortName" [value]="existingResort.ResortName" class="form-control" disabled>
+  </div>
+  <div class="form-group">
+    <label><b>Total Price</b></label>
+    <input name="TotalPrice" id="TotalPrice" [value]="newBooking.TotalPrice" class="form-control" disabled>
+  </div>
+  <div class="form-group">
+    <label><b>Resort Location</b></label>
+    <input name="ResortLocation" id="ResortLocation" [value]="existingResort.ResortLocation" class="form-control" disabled>
+  </div>
+  <div class="form-group">
+    <label><b>Resort Capacity</b></label>
+    <input name="Capacity" id="Capacity" [value]="existingResort.Capacity" class="form-control" disabled>
+  </div>
+  <div class="form-group">
+    <label><b>Your Address <span class="text-danger">*</span></b></label>
+    <input name="Address" id="Address" [(ngModel)]="newBooking.Address" class="form-control"
+      required #addressRef="ngModel"
+      [ngClass]="{'is-invalid': addressRef.invalid && (addressRef.dirty || addressRef.touched)}">
+    <div class="invalid-feedback">Address is required.</div>
+  </div>
+  <div class="form-group">
+    <label><b>Number of Persons <span class="text-danger">*</span></b></label>
+    <input name="NoOfPersons" id="NoOfPersons" [(ngModel)]="newBooking.NoOfPersons" class="form-control"
+      type="number" min="1" required #personsRef="ngModel"
+      [ngClass]="{'is-invalid': personsRef.invalid && (personsRef.dirty || personsRef.touched)}">
+    <div class="invalid-feedback">Number of persons is required and must be at least 1.</div>
+  </div>
+  <div class="form-group">
+    <label><b>From Date <span class="text-danger">*</span></b></label>
+    <input type="date" name="FromDate" id="FromDate" [(ngModel)]="newBooking.FromDate" class="form-control"
+      required #fromDateRef="ngModel"
+      [ngClass]="{'is-invalid': fromDateRef.invalid && (fromDateRef.dirty || fromDateRef.touched)}">
+    <div class="invalid-feedback">From date is required.</div>
+  </div>
+  <div class="form-group">
+    <label><b>To Date <span class="text-danger">*</span></b></label>
+    <input type="date" name="ToDate" id="ToDate" [(ngModel)]="newBooking.ToDate" class="form-control"
+      required #toDateRef="ngModel"
+      [ngClass]="{'is-invalid': toDateRef.invalid && (toDateRef.dirty || toDateRef.touched)}">
+    <div class="invalid-feedback">To date is required.</div>
+  </div>
+  <br>
+  <div class="d-flex justify-content-center align-items-center gap-2">
+    <button type="submit" [disabled]="bookingForm.invalid"
+      style="background-color: rgb(220, 46, 72);" class="btn text-white">Make Payment</button>
+    <button type="button" (click)="cancel()" class="btn btn-secondary">Cancel</button>
+  </div>
+</form>
+
+<!-- Payment Confirmation Modal -->
+<div id="paymentModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h2>Confirm Payment</h2>
+    <p>Are you sure you want to proceed with the payment?</p>
+    <div class="d-flex justify-content-center align-items-center gap-2">
+      <button class="btn btn-success" (click)="confirmBooking()">Confirm</button>
+      <button class="btn btn-secondary" (click)="closeDialog()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Success Modal -->
+<div id="finalpage" class="modal" style="display:none;">
+  <div class="modal-content">
+    <p>Payment was successful!</p>
+    <div class="d-flex justify-content-center align-items-center">
+      <button class="btn btn-success" (click)="closeAllModals()">Close</button>
+    </div>
+  </div>
+</div>
+<br><br><br>
