@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Booking } from 'src/app/models/booking.model';
 import { BookingService } from 'src/app/services/booking.service';
+import { ToastService } from 'src/app/services/toast.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -21,12 +22,14 @@ export class DeleteBookingComponent implements OnInit, OnDestroy {
     Address: '',
     UserId: 0
   };
+  isLoading = false;
   private destroy$ = new Subject<void>();
 
   constructor(
     private bookingService: BookingService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private toast: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -35,24 +38,30 @@ export class DeleteBookingComponent implements OnInit, OnDestroy {
       .subscribe({
         next: (params) => {
           this.bookingId = +params['id'];
-          this.bookingService.getBookingsByUserId(this.bookingId)
+          this.bookingService.getBookingById(this.bookingId)
             .pipe(takeUntil(this.destroy$))
             .subscribe({
-              next: (data) => { this.booking = data as unknown as Booking; },
-              error: (error) => console.error('Error fetching booking:', error)
+              next: (data) => { this.booking = data; },
+              error: (err) => this.toast.httpError(err)
             });
         }
       });
   }
 
   deleteConfirmation(): void {
+    this.isLoading = true;
     this.bookingService.deleteBooking(this.bookingId)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => {
+          this.isLoading = false;
+          this.toast.success('Booking cancelled', 'Your booking has been removed.');
           this.router.navigate(['/customerviewbooking']);
         },
-        error: (error) => console.error('Error deleting booking:', error)
+        error: (err) => {
+          this.isLoading = false;
+          this.toast.httpError(err);
+        }
       });
   }
 

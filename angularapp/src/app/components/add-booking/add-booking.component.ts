@@ -5,6 +5,7 @@ import { Booking } from 'src/app/models/booking.model';
 import { Resort } from 'src/app/models/resort.model';
 import { ResortService } from 'src/app/services/resort.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { ToastService } from 'src/app/services/toast.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -37,6 +38,7 @@ export class AddBookingComponent implements OnInit, OnDestroy {
   };
 
   resortId: number;
+  isLoading = false;
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -44,15 +46,15 @@ export class AddBookingComponent implements OnInit, OnDestroy {
     private resortService: ResortService,
     private router: Router,
     private route: ActivatedRoute,
-    private authService: AuthService
+    private authService: AuthService,
+    private toast: ToastService
   ) {}
 
   ngOnInit(): void {
     const decoded = this.authService.decodeToken();
     if (decoded) {
-      this.newBooking.UserId = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
+      this.newBooking.UserId = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] as number;
     }
-
     this.route.params
       .pipe(takeUntil(this.destroy$))
       .subscribe({
@@ -61,52 +63,50 @@ export class AddBookingComponent implements OnInit, OnDestroy {
           this.resortService.getResortById(this.resortId)
             .pipe(takeUntil(this.destroy$))
             .subscribe({
-              next: (data: Resort) => {
-                this.existingResort = data;
-              },
-              error: (error) => console.error('Error fetching resort:', error)
+              next: (data: Resort) => { this.existingResort = data; },
+              error: (err) => this.toast.httpError(err)
             });
-        },
-        error: (error) => console.error('Error reading route params:', error)
+        }
       });
   }
 
   openDialog(): void {
     const modal = document.getElementById('paymentModal');
-    if (modal) {
-      modal.style.display = 'block';
-    }
+    if (modal) { modal.style.display = 'block'; }
   }
 
   confirmBooking(): void {
+    this.isLoading = true;
     this.newBooking.ResortId = this.resortId;
     this.bookingService.addBooking(this.newBooking)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => {
+          this.isLoading = false;
           this.newBooking = data;
           this.closeDialog();
           const finalModal = document.getElementById('finalpage');
-          if (finalModal) {
-            finalModal.style.display = 'block';
-          }
+          if (finalModal) { finalModal.style.display = 'block'; }
         },
-        error: (error) => console.error('Error creating booking:', error)
+        error: (err) => {
+          this.isLoading = false;
+          this.closeDialog();
+          this.toast.httpError(err);
+        }
       });
   }
 
   closeDialog(): void {
-    const paymentModal = document.getElementById('paymentModal');
-    if (paymentModal) {
-      paymentModal.style.display = 'none';
-    }
+    const modal = document.getElementById('paymentModal');
+    if (modal) { modal.style.display = 'none'; }
   }
 
   closeAllModals(): void {
-    const paymentModal = document.getElementById('paymentModal');
-    const finalModal = document.getElementById('finalpage');
-    if (paymentModal) { paymentModal.style.display = 'none'; }
-    if (finalModal) { finalModal.style.display = 'none'; }
+    ['paymentModal', 'finalpage'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.style.display = 'none'; }
+    });
+    this.toast.success('Booking confirmed!', 'Your reservation has been saved. See you there!');
     this.router.navigate(['/customerviewbooking']);
   }
 

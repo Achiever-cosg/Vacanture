@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { Review } from 'src/app/models/review.model';
 import { AuthService } from 'src/app/services/auth.service';
 import { ReviewService } from 'src/app/services/review.service';
+import { ToastService } from 'src/app/services/toast.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -21,33 +22,38 @@ export class AddReviewComponent implements OnInit, OnDestroy {
     Rating: 0,
     DateCreated: new Date()
   };
-
+  isLoading = false;
   private destroy$ = new Subject<void>();
 
   constructor(
     private reviewService: ReviewService,
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private toast: ToastService
   ) {}
 
   ngOnInit(): void {
     const decoded = this.authService.decodeToken();
     if (decoded) {
-      this.newReview.UserId = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] || 0;
+      this.newReview.UserId = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] as number || 0;
     }
   }
 
   addReview(form: NgForm): void {
-    if (form.invalid) {
-      return;
-    }
+    if (form.invalid) { return; }
+    this.isLoading = true;
     this.reviewService.addReview(this.newReview)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => {
+          this.isLoading = false;
+          this.toast.success('Review submitted', 'Thank you for sharing your feedback!');
           this.router.navigate(['/customerviewreview']);
         },
-        error: (error) => console.error('Error adding review:', error)
+        error: (err) => {
+          this.isLoading = false;
+          this.toast.httpError(err);
+        }
       });
   }
 

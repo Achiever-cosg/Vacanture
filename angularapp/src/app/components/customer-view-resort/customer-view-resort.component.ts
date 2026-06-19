@@ -1,6 +1,7 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ResortService } from '../../services/resort.service';
 import { Resort } from 'src/app/models/resort.model';
+import { ToastService } from 'src/app/services/toast.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -11,26 +12,19 @@ import { takeUntil } from 'rxjs/operators';
 })
 export class CustomerViewResortComponent implements OnInit, OnDestroy {
   resorts: Resort[] = [];
-  errorMessage = '';
   private destroy$ = new Subject<void>();
 
-  constructor(private resortService: ResortService) {}
+  constructor(
+    private resortService: ResortService,
+    private toast: ToastService
+  ) {}
 
   ngOnInit(): void {
-    this.getAllResorts();
-  }
-
-  getAllResorts(): void {
     this.resortService.getAllResorts()
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: (resorts) => {
-          this.resorts = resorts;
-        },
-        error: (error) => {
-          console.error('Error fetching resorts:', error);
-          this.errorMessage = 'Failed to load resorts. Please try again.';
-        }
+        next: (resorts) => { this.resorts = resorts; },
+        error: (err) => this.toast.httpError(err)
       });
   }
 

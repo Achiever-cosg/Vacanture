@@ -25,6 +25,7 @@ import { DeleteBookingComponent } from './components/delete-booking/delete-booki
 import { DeleteResortComponent } from './components/delete-resort/delete-resort.component';
 import { AuthInterceptor } from './auth.interceptor';
 import { EditResortComponent } from './components/edit-resort/edit-resort.component';
+import { ToastComponent } from './components/toast/toast.component';
 
 @NgModule({
   declarations: [
@@ -47,7 +48,8 @@ import { EditResortComponent } from './components/edit-resort/edit-resort.compon
     ErrorComponent,
     DeleteBookingComponent,
     DeleteResortComponent,
-    EditResortComponent
+    EditResortComponent,
+    ToastComponent
   ],
   imports: [
     BrowserModule,

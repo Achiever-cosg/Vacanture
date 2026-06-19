@@ -3,6 +3,7 @@ import { NgForm } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Resort } from 'src/app/models/resort.model';
 import { ResortService } from 'src/app/services/resort.service';
+import { ToastService } from 'src/app/services/toast.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -21,22 +22,30 @@ export class AddResortComponent implements OnDestroy {
     Capacity: 0,
     Description: ''
   };
-
+  isLoading = false;
   private destroy$ = new Subject<void>();
 
-  constructor(private resortService: ResortService, private router: Router) {}
+  constructor(
+    private resortService: ResortService,
+    private router: Router,
+    private toast: ToastService
+  ) {}
 
   addNewResort(form: NgForm): void {
-    if (form.invalid) {
-      return;
-    }
+    if (form.invalid) { return; }
+    this.isLoading = true;
     this.resortService.addResort(this.newResort)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => {
+          this.isLoading = false;
+          this.toast.success('Resort added', `"${this.newResort.ResortName}" has been created successfully.`);
           this.router.navigate(['/adminviewresort']);
         },
-        error: (error) => console.error('Error adding resort:', error)
+        error: (err) => {
+          this.isLoading = false;
+          this.toast.httpError(err);
+        }
       });
   }
 

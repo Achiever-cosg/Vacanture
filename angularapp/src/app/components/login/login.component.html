@@ -1,7 +1,8 @@
 <div class="login-container">
   <div class="login-box">
     <h2>Login</h2>
-    <form (ngSubmit)="Login()" #loginForm="ngForm" class="needs-validation" novalidate>
+    <p class="subtitle">Welcome back — sign in to your account</p>
+    <form (ngSubmit)="Login()" #loginForm="ngForm" novalidate>
 
       <div class="form-group mb-3">
         <label for="email">Email</label>
@@ -22,8 +23,11 @@
       </div>
 
       <button type="submit" class="btn btn-primary w-100"
-        [disabled]="loginForm.invalid">Login</button>
+        [disabled]="loginForm.invalid || isLoading">
+        <span *ngIf="isLoading" class="spinner"></span>
+        <span *ngIf="!isLoading">Sign In</span>
+      </button>
     </form>
-    <p class="text-center mt-3">Not registered? <a routerLink="/register">Register here</a></p>
+    <p class="text-center mt-3">Not registered? <a routerLink="/register">Create an account</a></p>
   </div>
 </div>

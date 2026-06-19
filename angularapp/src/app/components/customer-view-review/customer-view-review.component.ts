@@ -2,6 +2,7 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Review } from 'src/app/models/review.model';
 import { AuthService } from 'src/app/services/auth.service';
 import { ReviewService } from 'src/app/services/review.service';
+import { ToastService } from 'src/app/services/toast.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -16,18 +17,19 @@ export class CustomerViewReviewComponent implements OnInit, OnDestroy {
 
   constructor(
     private reviewService: ReviewService,
-    private authService: AuthService
+    private authService: AuthService,
+    private toast: ToastService
   ) {}
 
   ngOnInit(): void {
     const decoded = this.authService.decodeToken();
     if (!decoded) { return; }
-    const userId: any = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
+    const userId: number = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] as number;
     this.reviewService.getReviewbyUserId(userId)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => { this.reviews = data; },
-        error: (error) => console.error('Error fetching reviews:', error)
+        error: (err) => this.toast.httpError(err)
       });
   }
 

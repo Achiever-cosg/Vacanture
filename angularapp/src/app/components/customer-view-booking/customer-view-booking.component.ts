@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { Booking } from 'src/app/models/booking.model';
 import { BookingService } from 'src/app/services/booking.service';
 import { AuthService } from 'src/app/services/auth.service';
+import { ToastService } from 'src/app/services/toast.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -18,7 +19,8 @@ export class CustomerViewBookingComponent implements OnInit, OnDestroy {
   constructor(
     private bookingService: BookingService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private toast: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -33,7 +35,7 @@ export class CustomerViewBookingComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => { this.bookings = data; },
-        error: (error) => console.error('Error fetching bookings:', error)
+        error: (err) => this.toast.httpError(err)
       });
   }
 

@@ -1,8 +1,10 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Booking } from 'src/app/models/booking.model';
 import { BookingService } from 'src/app/services/booking.service';
+import { ToastService } from 'src/app/services/toast.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
+
 @Component({
   selector: 'app-admin-view-booking',
   templateUrl: './admin-view-booking.component.html',
@@ -12,7 +14,10 @@ export class AdminViewBookingComponent implements OnInit, OnDestroy {
   bookings: Booking[] = [];
   private destroy$ = new Subject<void>();
 
-  constructor(private bookingService: BookingService) {}
+  constructor(
+    private bookingService: BookingService,
+    private toast: ToastService
+  ) {}
 
   ngOnInit(): void {
     this.getAllBookings();
@@ -23,7 +28,7 @@ export class AdminViewBookingComponent implements OnInit, OnDestroy {
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: (data) => { this.bookings = data; },
-        error: (error) => console.error('Error fetching bookings:', error)
+        error: (err) => this.toast.httpError(err)
       });
   }
 
@@ -33,8 +38,11 @@ export class AdminViewBookingComponent implements OnInit, OnDestroy {
     this.bookingService.updateBookingStatus(bookingId, 'Accepted')
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => { booking.Status = 'Accepted'; },
-        error: (error) => console.error('Error accepting booking:', error)
+        next: () => {
+          booking.Status = 'Accepted';
+          this.toast.success('Booking accepted', `Booking #${bookingId} has been approved.`);
+        },
+        error: (err) => this.toast.httpError(err)
       });
   }
 
@@ -44,8 +52,11 @@ export class AdminViewBookingComponent implements OnInit, OnDestroy {
     this.bookingService.updateBookingStatus(bookingId, 'Rejected')
       .pipe(takeUntil(this.destroy$))
       .subscribe({
-        next: () => { booking.Status = 'Rejected'; },
-        error: (error) => console.error('Error rejecting booking:', error)
+        next: () => {
+          booking.Status = 'Rejected';
+          this.toast.warning('Booking rejected', `Booking #${bookingId} has been declined.`);
+        },
+        error: (err) => this.toast.httpError(err)
       });
   }
 

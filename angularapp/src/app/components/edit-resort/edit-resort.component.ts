@@ -3,6 +3,7 @@ import { NgForm } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Resort } from 'src/app/models/resort.model';
 import { ResortService } from 'src/app/services/resort.service';
+import { ToastService } from 'src/app/services/toast.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 
@@ -21,12 +22,14 @@ export class EditResortComponent implements OnInit, OnDestroy {
     Description: ''
   };
   id: number;
+  isLoading = false;
   private destroy$ = new Subject<void>();
 
   constructor(
     private resortService: ResortService,
     private route: ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private toast: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -39,23 +42,27 @@ export class EditResortComponent implements OnInit, OnDestroy {
             .pipe(takeUntil(this.destroy$))
             .subscribe({
               next: (data: Resort) => { this.resortDetails = data; },
-              error: (error) => console.error('Error fetching resort:', error)
+              error: (err) => this.toast.httpError(err)
             });
         }
       });
   }
 
   updateResort(form: NgForm): void {
-    if (form.invalid) {
-      return;
-    }
+    if (form.invalid) { return; }
+    this.isLoading = true;
     this.resortService.updateResort(this.id, this.resortDetails)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
         next: () => {
+          this.isLoading = false;
+          this.toast.success('Resort updated', 'Changes have been saved successfully.');
           this.router.navigate(['/adminviewresort']);
         },
-        error: (error) => console.error('Error updating resort:', error)
+        error: (err) => {
+          this.isLoading = false;
+          this.toast.httpError(err);
+        }
       });
   }
 

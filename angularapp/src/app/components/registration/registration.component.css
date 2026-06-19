@@ -10,9 +10,8 @@
   width: 100%;
   max-width: 480px;
   padding: 44px;
-  background: rgba(255,255,255,0.88);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255,255,255,0.95);
+  background: #ffffff;
+  border: 1px solid rgba(13,148,136,0.1);
   border-radius: 22px;
   box-shadow: 0 10px 40px rgba(13,148,136,0.12), 0 2px 8px rgba(0,0,0,0.06);
 }
