@@ -1,94 +1,60 @@
-/* registration.component.css */
-
-/* Container for the entire form */
 .user-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-  }
-  
-  /* Styling for the form box */
-  .user-box {
-    max-width: 400px;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    background-color: #f9f9f9;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  }
-  
-  /* Form field styling */
-  .form-group {
-    margin-bottom: 15px;
-  }
-  
-  .form-control {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 3px;
-    font-size: 14px;
-  }
-  
-  /* Invalid feedback for password confirmation */
-  .invalid-feedback {
-    color: #d9534f;
-    font-size: 12px;
-  }
-  
-  /* Primary button styling */
-  .btn-primary {
-    background-color: #007bff;
-    color: #fff;
-    border: none;
-    border-radius: 3px;
-    padding: 10px 20px;
-    cursor: pointer;
-  }
-  
-  /* Link button styling */
-  .btn-link {
-    color: #007bff;
-    text-decoration: none;
-    font-size: 14px;
-  }
-  
-  /* Link button hover effect */
-  .btn-link:hover {
-    text-decoration: underline;
-  }
-  
-.form-container {
-    max-width: 500px;
-    margin: auto;
-    padding: 20px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: calc(100vh - 64px);
+  padding: 40px 20px;
 }
 
-.form-container label {
-    margin-top: 10px;
+.user-box {
+  width: 100%;
+  max-width: 480px;
+  padding: 44px;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.95);
+  border-radius: 22px;
+  box-shadow: 0 10px 40px rgba(13,148,136,0.12), 0 2px 8px rgba(0,0,0,0.06);
 }
 
-.form-container input,
-.form-container select.custom-select {
-    margin-bottom: 10px;
-    margin-top: 10px;
-    padding: 10px;
-    font-size: 16px;
-    border-radius: 10px;
-    border: 1px solid #ccc;
+.user-box h2 {
+  text-align: center;
+  margin-bottom: 28px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0d9488 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
-.form-container .custom-button {
-    padding: 10px 20px;
-    font-size: 18px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    background-color: rgb(220, 46, 72);
+.form-group { margin-bottom: 16px; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%) !important;
+  border: none !important;
+  padding: 11px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 10px;
+  width: 100%;
+  box-shadow: 0 3px 10px rgba(13,148,136,0.28);
+  transition: all 0.2s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(13,148,136,0.38) !important;
+}
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-link {
+  color: #0d9488;
+  font-size: 0.875rem;
+  display: block;
+  text-align: center;
+  margin-top: 12px;
 }
 
+.invalid-feedback { font-size: 0.78rem; }

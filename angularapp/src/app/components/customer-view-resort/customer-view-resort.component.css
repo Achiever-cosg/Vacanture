@@ -1,0 +1,72 @@
+.resort-page {
+  padding: 28px 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.resort-page h3,
+.page-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #0d9488 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.resort-img {
+  border-radius: 6px;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.resort-img:hover {
+  transform: scale(1.04);
+}
+
+.btn-teal {
+  background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+  border: none;
+  color: #fff;
+  padding: 7px 18px;
+  font-weight: 600;
+  border-radius: 7px;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(13,148,136,0.25);
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.btn-teal:hover {
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(13,148,136,0.38);
+  color: #fff;
+}
+
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.status-available {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.status-unavailable {
+  background-color: #fee2e2;
+  color: #991b1b;
+}

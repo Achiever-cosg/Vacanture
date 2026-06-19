@@ -9,4 +9,8 @@ dotnetapp/bin
 
 Resort-Booking-Portal.sln
 
+angularapp/.angular/
+angularapp-dep/
+**/.angular/
+
 # command to restore a git commit: git restore --source=<hash> dotnetapp

@@ -1,0 +1,59 @@
+.confirm-wrapper {
+  max-width: 520px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+.confirm-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
+  padding: 36px;
+  text-align: center;
+}
+
+.confirm-card .warning-icon {
+  font-size: 3rem;
+  color: #ffc107;
+  margin-bottom: 12px;
+}
+
+.confirm-card h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+}
+
+.confirm-card .subtext {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.booking-summary {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+.booking-summary li {
+  font-size: 0.875rem;
+  padding: 4px 0;
+  color: #495057;
+}
+
+.booking-summary li strong {
+  color: #212529;
+  min-width: 120px;
+  display: inline-block;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

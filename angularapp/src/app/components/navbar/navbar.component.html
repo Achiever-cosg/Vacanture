@@ -1,78 +1,90 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-  <div class="container-fluid">
-    <a class="navbar-brand" routerLink="/home">Resort Booking Portal</a>
-    <div class="collapse navbar-collapse">
-      <ul class="navbar-nav ms-auto">
+<nav class="app-navbar" [class.scrolled]="isScrolled">
+  <div class="nav-inner">
 
-        <li class="nav-item">
-          <a class="nav-link" routerLink="/home">Home</a>
-        </li>
+    <!-- Brand -->
+    <a class="nav-brand" routerLink="/home">
+      <span class="brand-icon">🏖️</span>
+      <span class="brand-text">Resort Booking Portal</span>
+    </a>
 
-        <ng-container *ngIf="!isLoggedIn()">
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/register">Register</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/login">Login</a>
-          </li>
-        </ng-container>
+    <!-- Mobile hamburger -->
+    <button class="hamburger" (click)="toggleMenu()" aria-label="Toggle navigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
 
-        <!-- Admin Links -->
-        <ng-container *ngIf="getRole() === 'Admin'">
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" role="button"
-              data-bs-toggle="dropdown" aria-expanded="false">
-              Resorts
-            </a>
-            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-              <li><a class="dropdown-item" routerLink="/addresort">Add Resort</a></li>
-              <li><a class="dropdown-item" routerLink="/adminviewresort">View Resorts</a></li>
-            </ul>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/adminviewbooking">View Bookings</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/adminviewreview">View Reviews</a>
-          </li>
-        </ng-container>
+    <!-- Nav links -->
+    <div class="nav-links" [class.open]="isMenuOpen">
 
-        <!-- Customer Links -->
-        <ng-container *ngIf="getRole() === 'Customer'">
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/customerviewresort">Resorts</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" routerLink="/customerviewbooking">My Bookings</a>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" id="reviewDropdown" role="button"
-              data-bs-toggle="dropdown" aria-expanded="false">
-              Reviews
-            </a>
-            <ul class="dropdown-menu" aria-labelledby="reviewDropdown">
-              <li><a class="dropdown-item" routerLink="/addreview">Add Review</a></li>
-              <li><a class="dropdown-item" routerLink="/customerviewreview">My Reviews</a></li>
-            </ul>
-          </li>
-        </ng-container>
+      <a class="nav-link" routerLink="/home" routerLinkActive="active"
+        [routerLinkActiveOptions]="{exact:true}" (click)="isMenuOpen=false">Home</a>
 
-        <ng-container *ngIf="isLoggedIn()">
-          <li class="nav-item">
-            <a class="nav-link" role="button" (click)="openDialog()" style="cursor:pointer;">Logout</a>
-          </li>
-        </ng-container>
+      <!-- Guest links -->
+      <ng-container *ngIf="!isLoggedIn()">
+        <a class="nav-link" routerLink="/register" routerLinkActive="active"
+          (click)="isMenuOpen=false">Register</a>
+        <a class="nav-link btn-outline" routerLink="/login" routerLinkActive="active"
+          (click)="isMenuOpen=false">Login</a>
+      </ng-container>
 
-      </ul>
-    </div>
-  </div>
+      <!-- Admin links -->
+      <ng-container *ngIf="getRole() === 'Admin'">
+        <div class="nav-dropdown">
+          <button class="nav-link dropdown-trigger">
+            Resorts <span class="caret">▾</span>
+          </button>
+          <div class="dropdown-panel">
+            <a class="dropdown-item" routerLink="/addresort"
+              (click)="isMenuOpen=false">➕ Add Resort</a>
+            <a class="dropdown-item" routerLink="/adminviewresort"
+              (click)="isMenuOpen=false">🏨 View Resorts</a>
+          </div>
+        </div>
+        <a class="nav-link" routerLink="/adminviewbooking" routerLinkActive="active"
+          (click)="isMenuOpen=false">Bookings</a>
+        <a class="nav-link" routerLink="/adminviewreview" routerLinkActive="active"
+          (click)="isMenuOpen=false">Reviews</a>
+      </ng-container>
+
+      <!-- Customer links -->
+      <ng-container *ngIf="getRole() === 'Customer'">
+        <a class="nav-link" routerLink="/customerviewresort" routerLinkActive="active"
+          (click)="isMenuOpen=false">Resorts</a>
+        <a class="nav-link" routerLink="/customerviewbooking" routerLinkActive="active"
+          (click)="isMenuOpen=false">My Bookings</a>
+        <div class="nav-dropdown">
+          <button class="nav-link dropdown-trigger">
+            Reviews <span class="caret">▾</span>
+          </button>
+          <div class="dropdown-panel">
+            <a class="dropdown-item" routerLink="/addreview"
+              (click)="isMenuOpen=false">✍️ Add Review</a>
+            <a class="dropdown-item" routerLink="/customerviewreview"
+              (click)="isMenuOpen=false">📋 My Reviews</a>
+          </div>
+        </div>
+      </ng-container>
+
+      <!-- Logout -->
+      <ng-container *ngIf="isLoggedIn()">
+        <button class="nav-link btn-logout" (click)="openDialog()">Logout</button>
+      </ng-container>
+
+    </div><!-- /nav-links -->
+  </div><!-- /nav-inner -->
 </nav>
+
+<!-- Spacer so page content isn't hidden under the sticky navbar -->
+<div class="navbar-spacer"></div>
 
 <!-- Logout Confirmation Modal -->
 <div id="logoutModal" class="modal" style="display:none;">
   <div class="modal-content">
-    <p>Are you sure you want to logout?</p>
-    <div class="d-flex justify-content-center align-items-center gap-2">
+    <div class="logout-icon">👋</div>
+    <h3>Leaving so soon?</h3>
+    <p>Are you sure you want to log out?</p>
+    <div class="modal-actions">
       <button class="btn btn-danger" (click)="logout()">Yes, Logout</button>
       <button class="btn btn-secondary" (click)="closeDialog()">Cancel</button>
     </div>

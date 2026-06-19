@@ -28,7 +28,7 @@ export class CustomerViewBookingComponent implements OnInit, OnDestroy {
   getMyBookings(): void {
     const decoded = this.authService.decodeToken();
     if (!decoded) { return; }
-    const userId: number = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
+    const userId: any = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
     this.bookingService.getBookingsByUserId(userId)
       .pipe(takeUntil(this.destroy$))
       .subscribe({
