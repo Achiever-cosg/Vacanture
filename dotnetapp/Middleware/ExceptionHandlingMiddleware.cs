@@ -3,9 +3,6 @@ using dotnetapp.Exceptions;
 
 namespace dotnetapp.Middleware
 {
-    /// <summary>
-    /// Middleware that catches unhandled exceptions and returns RFC 7807 ProblemDetails responses.
-    /// </summary>
     public class ExceptionHandlingMiddleware
     {
         private readonly RequestDelegate _next;

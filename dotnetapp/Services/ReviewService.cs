@@ -16,9 +16,6 @@ namespace dotnetapp.Services
             _context = context;
         }
 
-        /// <summary>
-        /// Returns all reviews, including the associated <c>User</c> for display name denormalization.
-        /// </summary>
         public async Task<List<ReviewResponse>> GetAllReviewsAsync()
         {
             var reviews = await _context.Reviews
@@ -28,11 +25,6 @@ namespace dotnetapp.Services
             return reviews.Select(r => r.ToResponse()).ToList();
         }
 
-        /// <summary>
-        /// Persists a new review for the specified user.
-        /// Throws <see cref="NotFoundException"/> when no <c>User</c> with the given
-        /// <c>UserId</c> exists.
-        /// </summary>
         public async Task<ReviewResponse> AddReviewAsync(ReviewCreateRequest request)
         {
             bool userExists = await _context.Users!
@@ -45,17 +37,11 @@ namespace dotnetapp.Services
             _context.Reviews!.Add(review);
             await _context.SaveChangesAsync();
 
-            // Reload with navigation so UserName is available for the response DTO.
             await _context.Entry(review).Reference(r => r.User).LoadAsync();
 
             return review.ToResponse();
         }
 
-        /// <summary>
-        /// Returns all reviews submitted by the specified user.
-        /// Throws <see cref="NotFoundException"/> when no <c>User</c> with the given
-        /// <c>userId</c> exists.
-        /// </summary>
         public async Task<IEnumerable<ReviewResponse>> GetReviewByUserIdAsync(long userId)
         {
             bool userExists = await _context.Users!

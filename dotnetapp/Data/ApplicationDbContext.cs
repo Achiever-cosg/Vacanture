@@ -11,7 +11,6 @@ namespace dotnetapp.Data
 
         }
 
-        // Define DbSets for each entity
         public DbSet<User>? Users { get; set; }
         public DbSet<Resort>? Resorts { get; set; }
         public DbSet<Booking>? Bookings { get; set; }

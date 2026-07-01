@@ -1,10 +1,5 @@
 namespace dotnetapp.Services;
 
-/// <summary>
-/// <see cref="IPasswordHasher"/> implementation backed by the <c>BCrypt.Net-Next</c> package.
-/// Hashes are self-describing strings of the form <c>$2a$|$2b$|$2y$&lt;cost&gt;$&lt;22-char salt&gt;&lt;31-char hash&gt;</c>
-/// (60 characters total).
-/// </summary>
 public sealed class BcryptPasswordHasher : IPasswordHasher
 {
     private static readonly string[] BcryptPrefixes = { "$2a$", "$2b$", "$2y$" };
@@ -20,8 +15,6 @@ public sealed class BcryptPasswordHasher : IPasswordHasher
         }
         catch (BCrypt.Net.SaltParseException)
         {
-            // Hash is corrupt or not in BCrypt format — treat as a verification failure
-            // rather than letting the exception escape to the caller.
             return false;
         }
     }

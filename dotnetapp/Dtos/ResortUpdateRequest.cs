@@ -2,12 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace dotnetapp.Dtos;
 
-/// <summary>
-/// Request payload for the <c>PUT /api/v1/resorts/{id}</c> endpoint.
-/// Mirrors <see cref="ResortCreateRequest"/> field-for-field; the resort id
-/// travels in the route, never in the body, so a client cannot rebind a
-/// payload onto a different aggregate.
-/// </summary>
 public sealed record ResortUpdateRequest
 {
     [Required]

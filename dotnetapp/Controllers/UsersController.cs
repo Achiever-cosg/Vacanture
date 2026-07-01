@@ -6,10 +6,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace dotnetapp.Controllers
 {
-    /// <summary>
-    /// Versioned user endpoints: registration, login, profile lookup,
-    /// and user-scoped booking/review collections.
-    /// </summary>
     [ApiController]
     [ApiVersion("1.0")]
     [Route("api/v{version:apiVersion}/[controller]")]
@@ -30,13 +26,6 @@ namespace dotnetapp.Controllers
             _reviewService  = reviewService;
         }
 
-        // POST api/v1/users/register
-        /// <summary>Registers a new user account.</summary>
-        /// <response code="201">User created successfully.</response>
-        /// <response code="400">Request body failed model validation.</response>
-        /// <response code="409">Email address is already in use.</response>
-        /// <response code="422">Semantic validation failed (e.g. password rules).</response>
-        /// <response code="500">Unexpected server error.</response>
         [HttpPost("register")]
         [ProducesResponseType(typeof(UserResponse), StatusCodes.Status201Created)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -56,13 +45,6 @@ namespace dotnetapp.Controllers
                 response);
         }
 
-        // POST api/v1/users/login
-        /// <summary>Authenticates a user and returns a JWT bearer token.</summary>
-        /// <response code="200">Login successful; body contains the JWT.</response>
-        /// <response code="400">Request body failed model validation.</response>
-        /// <response code="401">Invalid credentials.</response>
-        /// <response code="422">Semantic validation failed (e.g. account requires password reset).</response>
-        /// <response code="500">Unexpected server error.</response>
         [HttpPost("login")]
         [ProducesResponseType(typeof(LoginResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -77,14 +59,6 @@ namespace dotnetapp.Controllers
             return Ok(response);
         }
 
-        // GET api/v1/users/{userId}
-        /// <summary>Returns the profile for the specified user.</summary>
-        /// <response code="200">User found; body contains the user profile.</response>
-        /// <response code="400">Route parameter failed binding.</response>
-        /// <response code="401">Authentication required.</response>
-        /// <response code="403">Caller is not authorized to view this user.</response>
-        /// <response code="404">User not found.</response>
-        /// <response code="500">Unexpected server error.</response>
         [HttpGet("{userId:long}")]
         [ProducesResponseType(typeof(UserResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -102,14 +76,6 @@ namespace dotnetapp.Controllers
             return Ok(user.ToResponse());
         }
 
-        // GET api/v1/users/{userId}/bookings
-        /// <summary>Returns all bookings belonging to the specified user.</summary>
-        /// <response code="200">Collection returned (may be empty).</response>
-        /// <response code="400">Route parameter failed binding.</response>
-        /// <response code="401">Authentication required.</response>
-        /// <response code="403">Caller is not authorized to view bookings for this user.</response>
-        /// <response code="404">User not found.</response>
-        /// <response code="500">Unexpected server error.</response>
         [HttpGet("{userId:long}/bookings")]
         [ProducesResponseType(typeof(IEnumerable<BookingResponse>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
@@ -124,14 +90,6 @@ namespace dotnetapp.Controllers
             return Ok(bookings.Select(b => b.ToResponse()));
         }
 
-        // GET api/v1/users/{userId}/reviews
-        /// <summary>Returns all reviews submitted by the specified user.</summary>
-        /// <response code="200">Collection returned (may be empty).</response>
-        /// <response code="400">Route parameter failed binding.</response>
-        /// <response code="401">Authentication required.</response>
-        /// <response code="403">Caller is not authorized to view reviews for this user.</response>
-        /// <response code="404">User not found.</response>
-        /// <response code="500">Unexpected server error.</response>
         [HttpGet("{userId:long}/reviews")]
         [ProducesResponseType(typeof(IEnumerable<ReviewResponse>), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]

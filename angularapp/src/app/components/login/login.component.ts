@@ -22,7 +22,6 @@ export class LoginComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Capture returnUrl set by AuthGuard so we redirect back after login
     this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || null;
   }
 
@@ -35,7 +34,6 @@ export class LoginComponent implements OnInit {
         this.toast.success('Welcome back!', `You are logged in as ${role}.`);
 
         if (this.returnUrl) {
-          // Redirect back to the page the user tried to visit before being sent to login
           this.router.navigateByUrl(this.returnUrl);
         } else if (role === 'Admin') {
           this.router.navigate(['/admin']);

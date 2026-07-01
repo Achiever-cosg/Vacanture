@@ -10,10 +10,6 @@ using Microsoft.Extensions.Logging;
 
 namespace dotnetapp.Services
 {
-    /// <summary>
-    /// Owns booking domain rules: date validation, capacity management, overlap detection,
-    /// server-side TotalPrice computation, and transactional integrity.
-    /// </summary>
     public class BookingService
     {
         private readonly ApplicationDbContext _context;
@@ -25,10 +21,6 @@ namespace dotnetapp.Services
             _logger  = logger;
         }
 
-        /// <summary>
-        /// Retrieves a single booking by its primary key.
-        /// Throws <see cref="NotFoundException"/> when no booking with <paramref name="id"/> exists.
-        /// </summary>
         public async Task<Booking> GetBookingByIdAsync(long id)
         {
             var booking = await _context.Bookings
@@ -42,7 +34,6 @@ namespace dotnetapp.Services
             return booking;
         }
 
-        /// <summary>Retrieves all bookings for the given user.</summary>
         public async Task<IEnumerable<Booking>> GetBookingsByUserIdAsync(long userId)
         {
             return await _context.Bookings
@@ -52,7 +43,6 @@ namespace dotnetapp.Services
                 .ToListAsync();
         }
 
-        /// <summary>Retrieves all bookings (admin view).</summary>
         public async Task<IEnumerable<Booking>> GetAllBookingsAsync()
         {
             return await _context.Bookings
@@ -61,12 +51,6 @@ namespace dotnetapp.Services
                 .ToListAsync();
         }
 
-        /// <summary>
-        /// Legacy overload kept for backward compatibility until <c>BookingController</c>
-        /// is replaced in task 15.3.  Persists the booking entity directly (no validation,
-        /// no capacity management) — the refactored overload
-        /// <see cref="AddBookingAsync(BookingCreateRequest, long)"/> should be used instead.
-        /// </summary>
         [Obsolete("Use AddBookingAsync(BookingCreateRequest, long userId) instead.")]
         public async Task<Booking> AddBookingAsync(Booking booking)
         {
@@ -83,19 +67,8 @@ namespace dotnetapp.Services
             return booking;
         }
 
-        /// <summary>
-        /// Creates a new booking, enforcing date-order, capacity, and overlap rules.
-        /// Decrements <c>Resort.Capacity</c> within the same serializable transaction.
-        /// </summary>
-        /// <param name="req">Validated request DTO (TotalPrice is ignored).</param>
-        /// <param name="userId">Id of the authenticated user making the request.</param>
-        /// <returns>The persisted <see cref="Booking"/> entity.</returns>
-        /// <exception cref="ValidationException">Date order or capacity rule violated.</exception>
-        /// <exception cref="ConflictException">Date range overlaps an existing booking.</exception>
-        /// <exception cref="NotFoundException">The target resort does not exist.</exception>
         public async Task<Booking> AddBookingAsync(BookingCreateRequest req, long userId)
         {
-            // ── Pre-transaction validation (no DB round-trip needed) ──────────────────
             if (req.FromDate >= req.ToDate)
                 throw new ValidationException(
                     "FromDate must be strictly before ToDate.", nameof(req.FromDate));
@@ -104,7 +77,6 @@ namespace dotnetapp.Services
                 throw new ValidationException(
                     "NoOfPersons must be at least 1.", nameof(req.NoOfPersons));
 
-            // ── Serializable transaction covers the read-then-write sequence ─────────
             await using var tx = await _context.Database
                 .BeginTransactionAsync(IsolationLevel.Serializable);
 
@@ -116,7 +88,6 @@ namespace dotnetapp.Services
                     $"NoOfPersons ({req.NoOfPersons}) exceeds resort capacity ({resort.Capacity}).",
                     nameof(req.NoOfPersons));
 
-            // Overlap: [FromDate, ToDate) ∩ [b.FromDate, b.ToDate) ≠ ∅
             bool overlap = await _context.Bookings.AnyAsync(b =>
                 b.ResortId == req.ResortId &&
                 b.Status   != "Cancelled"  &&
@@ -127,11 +98,9 @@ namespace dotnetapp.Services
                 throw new ConflictException(
                     "The requested dates overlap an existing booking for this resort.");
 
-            // ── Compute TotalPrice server-side; ignore any client-supplied value ─────
             int    nights     = (int)(req.ToDate.Date - req.FromDate.Date).TotalDays;
             double totalPrice = (double)(resort.Price ?? 0) * req.NoOfPersons * nights;
 
-            // ── Persist booking and decrement capacity in one transaction ─────────────
             var booking = req.ToEntity(userId);
             booking.TotalPrice = totalPrice;
 
@@ -148,11 +117,6 @@ namespace dotnetapp.Services
             return booking;
         }
 
-        /// <summary>
-        /// Deletes the booking.  If the booking was not already <c>Cancelled</c>,
-        /// restores <c>Resort.Capacity</c> within the same serializable transaction.
-        /// </summary>
-        /// <exception cref="NotFoundException">Booking or resort not found.</exception>
         public async Task DeleteBookingAsync(long id)
         {
             await using var tx = await _context.Database
@@ -181,18 +145,6 @@ namespace dotnetapp.Services
                 id, wasActive);
         }
 
-        /// <summary>
-        /// Transitions the booking to <paramref name="newStatus"/>.
-        /// <list type="bullet">
-        ///   <item>Any status → <c>Cancelled</c>: capacity is restored.</item>
-        ///   <item><c>Cancelled</c> → active: throws <see cref="ConflictException"/> if
-        ///   current capacity is insufficient.</item>
-        /// </list>
-        /// </summary>
-        /// <exception cref="NotFoundException">Booking or resort not found.</exception>
-        /// <exception cref="ConflictException">
-        /// Reactivation rejected because resort capacity is insufficient.
-        /// </exception>
         public async Task UpdateBookingStatusAsync(long id, string newStatus)
         {
             await using var tx = await _context.Database
@@ -225,7 +177,6 @@ namespace dotnetapp.Services
 
                 resort.Capacity -= booking.NoOfPersons ?? 0;
             }
-            // Active → Active (e.g. Confirmed → Pending): no capacity change needed
 
             booking.Status = newStatus;
 

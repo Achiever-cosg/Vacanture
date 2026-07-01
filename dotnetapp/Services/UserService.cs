@@ -30,10 +30,6 @@ namespace dotnetapp.Services
             _logger = logger;
         }
 
-        /// <summary>
-        /// Registers a new user, hashing the password via <see cref="IPasswordHasher"/> before
-        /// persisting. Throws <see cref="ConflictException"/> if the email is already in use.
-        /// </summary>
         public async Task<User> RegisterAsync(UserRegisterRequest request)
         {
             bool emailExists = await _context.Users
@@ -50,11 +46,6 @@ namespace dotnetapp.Services
             return user;
         }
 
-        /// <summary>
-        /// Validates credentials and returns a signed JWT on success.
-        /// Throws <see cref="ValidationException"/> when the stored password is not in the
-        /// expected BCrypt format (requires password reset) or when verification fails.
-        /// </summary>
         public async Task<LoginResponse> LoginAsync(LoginRequest request)
         {
             var user = await _context.Users
@@ -82,25 +73,21 @@ namespace dotnetapp.Services
             };
         }
 
-        /// <summary>Retrieves a user by email address.</summary>
         public async Task<User?> GetUserByEmailAsync(string email)
         {
             return await _context.Users.FirstOrDefaultAsync(u => u.Email == email);
         }
 
-        /// <summary>Retrieves all users.</summary>
         public async Task<List<User>> GetAllUsersAsync()
         {
             return await _context.Users.ToListAsync();
         }
 
-        /// <summary>Retrieves a user by primary key.</summary>
         public async Task<User?> GetUserByIdAsync(long userId)
         {
             return await _context.Users.FindAsync(userId);
         }
 
-        /// <summary>Retrieves a user by username.</summary>
         public async Task<User?> GetUserByUserNameAsync(string username)
         {
             return await _context.Users.FirstOrDefaultAsync(u => u.UserName == username);

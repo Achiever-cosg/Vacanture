@@ -8,20 +8,12 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace dotnetapp.Services;
 
-/// <summary>
-/// Issues signed JWT bearer tokens for authenticated users.
-/// </summary>
 public sealed class JwtTokenService
 {
     private readonly JwtOptions _opts;
 
     public JwtTokenService(IOptions<JwtOptions> opts) => _opts = opts.Value;
 
-    /// <summary>
-    /// Creates and signs a JWT token for the given user.
-    /// </summary>
-    /// <param name="user">The authenticated user whose claims are embedded in the token.</param>
-    /// <returns>A signed JWT string.</returns>
     public string Issue(User user)
     {
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_opts.Key));

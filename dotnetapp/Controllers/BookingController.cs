@@ -10,11 +10,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace dotnetapp.Controllers
 {
-    /// <summary>
-    /// Canonical CRUD surface for booking resources.
-    /// User-scoped bookings (GET /api/v1/users/{userId}/bookings) live on
-    /// <c>UsersController</c>; this controller owns the booking resource itself.
-    /// </summary>
     [ApiController]
     [ApiVersion("1.0")]
     [Route("api/v{version:apiVersion}/[controller]")]
@@ -32,7 +27,6 @@ namespace dotnetapp.Controllers
             _bookingService = bookingService;
         }
 
-        /// <summary>Returns all bookings (admin view).</summary>
         [Authorize(Roles = "Admin,Customer")]
         [HttpGet]
         [ProducesResponseType(typeof(IEnumerable<BookingResponse>), StatusCodes.Status200OK)]
@@ -42,8 +36,6 @@ namespace dotnetapp.Controllers
             return Ok(bookings.Select(b => b.ToResponse()));
         }
 
-        /// <summary>Returns a single booking by its identifier.</summary>
-        [Authorize(Roles = "Admin,Customer")]
         [HttpGet("{bookingId:long}")]
         [ProducesResponseType(typeof(BookingResponse), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -53,11 +45,6 @@ namespace dotnetapp.Controllers
             return Ok(booking.ToResponse());
         }
 
-        /// <summary>
-        /// Creates a new booking. The authenticated user's id is extracted from the JWT
-        /// <c>NameIdentifier</c> claim; <c>TotalPrice</c> and <c>Status</c> are computed
-        /// server-side and cannot be supplied by the client.
-        /// </summary>
         [Authorize(Roles = "Customer")]
         [HttpPost]
         [ProducesResponseType(typeof(BookingResponse), StatusCodes.Status201Created)]
@@ -76,9 +63,6 @@ namespace dotnetapp.Controllers
                 response);
         }
 
-        /// <summary>
-        /// Transitions an existing booking to a new lifecycle status (e.g. Cancelled).
-        /// </summary>
         [Authorize(Roles = "Admin,Customer")]
         [HttpPut("{bookingId:long}/status")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]
@@ -93,7 +77,6 @@ namespace dotnetapp.Controllers
             return NoContent();
         }
 
-        /// <summary>Permanently removes a booking and restores resort capacity.</summary>
         [Authorize(Roles = "Admin,Customer")]
         [HttpDelete("{bookingId:long}")]
         [ProducesResponseType(StatusCodes.Status204NoContent)]

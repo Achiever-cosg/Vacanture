@@ -2,13 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace dotnetapp.Dtos;
 
-/// <summary>
-/// Request payload for the <c>POST /api/v1/resorts</c> endpoint.
-/// Carries the fields needed to create a new resort. Length, range, and URL
-/// constraints here form the syntactic-validation layer; rules that depend on
-/// other rows (such as duplicate <c>ResortName</c>) are enforced in the service
-/// layer and surface as <c>ConflictException</c>.
-/// </summary>
 public sealed record ResortCreateRequest
 {
     [Required]

@@ -14,11 +14,9 @@ using dotnetapp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ── Connection string ──────────────────────────────────────────────────────
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is missing.");
 
-// ── Options & validation ───────────────────────────────────────────────────
 builder.Services
     .AddOptions<JwtOptions>()
     .Bind(builder.Configuration.GetSection(JwtOptions.SectionName))
@@ -36,7 +34,6 @@ builder.Services
     .Bind(builder.Configuration.GetSection(CorsOptions.SectionName))
     .Validate(o =>
     {
-        // In development, AllowAllOrigins bypasses the origin list requirement
         if (o.AllowAllOrigins) return true;
 
         if (o.AllowedOrigins == null || o.AllowedOrigins.Length == 0)
@@ -47,11 +44,9 @@ builder.Services
     }, "Cors:AllowedOrigins must be non-empty and must not contain \"*\" (use AllowAllOrigins:true in Development instead).")
     .ValidateOnStart();
 
-// ── Database ───────────────────────────────────────────────────────────────
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// ── DI registrations ───────────────────────────────────────────────────────
 builder.Services.AddSingleton<IPasswordHasher, BcryptPasswordHasher>();
 builder.Services.AddSingleton<JwtTokenService>();
 
@@ -60,7 +55,6 @@ builder.Services.AddScoped<BookingService>();
 builder.Services.AddScoped<ReviewService>();
 builder.Services.AddScoped<ResortService>();
 
-// ── CORS ───────────────────────────────────────────────────────────────────
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Spa", policy =>
@@ -71,7 +65,6 @@ builder.Services.AddCors(options =>
 
         if (corsOpts.AllowAllOrigins)
         {
-            // Development convenience — allow any origin
             policy.AllowAnyOrigin()
                   .AllowAnyMethod()
                   .AllowAnyHeader();
@@ -86,7 +79,6 @@ builder.Services.AddCors(options =>
     });
 });
 
-// ── JWT Bearer authentication ──────────────────────────────────────────────
 var jwtSection = builder.Configuration.GetSection(JwtOptions.SectionName);
 var jwtOpts    = jwtSection.Get<JwtOptions>() ?? new JwtOptions();
 
@@ -107,7 +99,6 @@ builder.Services
         };
     });
 
-// ── API versioning ─────────────────────────────────────────────────────────
 builder.Services
     .AddApiVersioning(o =>
     {
@@ -117,12 +108,10 @@ builder.Services
     })
     .AddMvc();
 
-// ── Health checks ──────────────────────────────────────────────────────────
 builder.Services
     .AddHealthChecks()
     .AddSqlServer(connectionString, name: "sqlserver", tags: new[] { "ready" });
 
-// ── Controllers ────────────────────────────────────────────────────────────
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -130,18 +119,15 @@ builder.Services.AddControllers()
         options.JsonSerializerOptions.PropertyNamingPolicy = null;
     });
 
-// ── Swagger ────────────────────────────────────────────────────────────────
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Vacanture API", Version = "v1" });
 
-    // XML doc comments
     var xmlPath = Path.Combine(AppContext.BaseDirectory, "dotnetapp.xml");
     if (File.Exists(xmlPath))
         c.IncludeXmlComments(xmlPath);
 
-    // Bearer security definition
     var securityScheme = new OpenApiSecurityScheme
     {
         Name        = "Authorization",
@@ -175,11 +161,9 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// ═══════════════════════════════════════════════════════════════════════════
 var app = builder.Build();
 var env = app.Environment;
 
-// ── Production auto-migration ──────────────────────────────────────────────
 if (env.IsProduction())
 {
     using var scope = app.Services.CreateScope();
@@ -196,41 +180,30 @@ if (env.IsProduction())
     }
 }
 
-// ── Pipeline (exact order) ─────────────────────────────────────────────────
-
-// 1. Forwarded headers (must be first so HTTPS detection works)
 app.UseForwardedHeaders(new ForwardedHeadersOptions
 {
     ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
 });
 
-// 2. HTTPS redirection (production only)
 if (env.IsProduction())
     app.UseHttpsRedirection();
 
-// 3. Swagger (development only)
 if (env.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-// 4. CORS
 app.UseCors("Spa");
 
-// 5. Authentication
 app.UseAuthentication();
 
-// 6. Exception handling middleware
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
-// 7. Authorization
 app.UseAuthorization();
 
-// 8. Controllers
 app.MapControllers();
 
-// 9. Health checks
 app.MapHealthChecks("/health/live", new HealthCheckOptions
 {
     Predicate = _ => false,

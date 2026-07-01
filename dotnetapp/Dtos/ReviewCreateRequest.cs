@@ -2,10 +2,6 @@ using System.ComponentModel.DataAnnotations;
 
 namespace dotnetapp.Dtos;
 
-/// <summary>
-/// Request payload for the <c>POST /api/v1/reviews</c> endpoint.
-/// Carries the fields a user supplies when submitting a review.
-/// </summary>
 public sealed record ReviewCreateRequest
 {
     [Required]
