@@ -5,6 +5,9 @@ dotnetapp/WeatherForecast.cs
 
 dotnetapp/obj
 dotnetapp/bin
+.github
+.kiro
+.vscode
 
 Resort-Booking-Portal.sln
 
@@ -12,4 +15,3 @@ angularapp/.angular/
 angularapp-dep/
 **/.angular/
 
-# command to restore a git commit: git restore --source=<hash> dotnetapp
