@@ -45,7 +45,7 @@ export class CustomerViewBookingComponent implements OnInit, OnDestroy {
   }
 
   deleteBooking(bookingId: number): void {
-    this.router.navigate(['/deletebooking', bookingId]);
+    this.router.navigate(['/delete-booking', bookingId]);
   }
 
   ngOnDestroy(): void {

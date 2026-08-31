@@ -57,7 +57,7 @@ export class EditResortComponent implements OnInit, OnDestroy {
         next: () => {
           this.isLoading = false;
           this.toast.success('Resort updated', 'Changes have been saved successfully.');
-          this.router.navigate(['/adminviewresort']);
+          this.router.navigate(['/admin-view-resort']);
         },
         error: (err) => {
           this.isLoading = false;

@@ -48,7 +48,7 @@ export class AddReviewComponent implements OnInit, OnDestroy {
         next: () => {
           this.isLoading = false;
           this.toast.success('Review submitted', 'Thank you for sharing your feedback!');
-          this.router.navigate(['/customerviewreview']);
+          this.router.navigate(['/customer-view-review']);
         },
         error: (err) => {
           this.isLoading = false;

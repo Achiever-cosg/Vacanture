@@ -27,8 +27,8 @@
       <td class="text-center">{{ r.Capacity }}</td>
       <td class="text-center">{{ r.Price }}</td>
       <td class="text-center">
-        <a [routerLink]="['/editresort', r.ResortId]" class="btn btn-primary btn-sm me-1">Edit</a>
-        <a [routerLink]="['/deleteresort', r.ResortId]" class="btn btn-danger btn-sm">Delete</a>
+        <a [routerLink]="['/edit-resort', r.ResortId]" class="btn btn-primary btn-sm me-1">Edit</a>
+        <a [routerLink]="['/delete-resort', r.ResortId]" class="btn btn-danger btn-sm">Delete</a>
       </td>
     </tr>
   </tbody>
