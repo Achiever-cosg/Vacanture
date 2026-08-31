@@ -5,12 +5,12 @@ export interface Booking
 {
     BookingId?:number;
     NoOfPersons:number;
-    FromDate:Date;
-    ToDate:Date;
+    FromDate?:Date;
+    ToDate?:Date;
     Status:string;
     TotalPrice:number;
     Address:string;
-    UserId:any;
+    UserId:number;
     User?:User;
     ResortId?:number;
     Resort?:Resort;
