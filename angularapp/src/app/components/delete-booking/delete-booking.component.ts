@@ -56,7 +56,7 @@ export class DeleteBookingComponent implements OnInit, OnDestroy {
         next: () => {
           this.isLoading = false;
           this.toast.success('Booking cancelled', 'Your booking has been removed.');
-          this.router.navigate(['/customerviewbooking']);
+          this.router.navigate(['/customer-view-booking']);
         },
         error: (err) => {
           this.isLoading = false;
@@ -66,7 +66,7 @@ export class DeleteBookingComponent implements OnInit, OnDestroy {
   }
 
   cancel(): void {
-    this.router.navigate(['/customerviewbooking']);
+    this.router.navigate(['/customer-view-booking']);
   }
 
   ngOnDestroy(): void {

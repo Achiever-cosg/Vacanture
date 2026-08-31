@@ -18,12 +18,12 @@ export class AuthService {
   constructor(private http: HttpClient) {}
 
   // POST /api/v1/Users/login
-  login(email: string, password: string): Observable<{ token: string }> {
-    return this.http.post<{ token: string }>(`${this.base}/Users/login`, { email, password })
+  login(email: string, password: string): Observable<{ Token: string }> {
+    return this.http.post<{ Token: string }>(`${this.base}/Users/login`, { email, password })
       .pipe(
         map(response => {
-          if (response.token) {
-            this.storeToken(response.token);
+          if (response.Token) {
+            this.storeToken(response.Token);
           }
           return response;
         }),

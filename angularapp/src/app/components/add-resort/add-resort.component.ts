@@ -40,7 +40,7 @@ export class AddResortComponent implements OnDestroy {
         next: () => {
           this.isLoading = false;
           this.toast.success('Resort added', `"${this.newResort.ResortName}" has been created successfully.`);
-          this.router.navigate(['/adminviewresort']);
+          this.router.navigate(['/admin-view-resort']);
         },
         error: (err) => {
           this.isLoading = false;

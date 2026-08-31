@@ -55,7 +55,7 @@ export class DeleteResortComponent implements OnInit, OnDestroy {
         next: () => {
           this.isLoading = false;
           this.toast.success('Resort deleted', `"${this.resortDetails.ResortName}" has been removed.`);
-          this.router.navigate(['/adminviewresort']);
+          this.router.navigate(['/admin-view-resort']);
         },
         error: (err) => {
           this.isLoading = false;
@@ -65,7 +65,7 @@ export class DeleteResortComponent implements OnInit, OnDestroy {
   }
 
   cancel(): void {
-    this.router.navigate(['/adminviewresort']);
+    this.router.navigate(['/admin-view-resort']);
   }
 
   ngOnDestroy(): void {

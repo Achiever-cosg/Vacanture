@@ -107,11 +107,11 @@ export class AddBookingComponent implements OnInit, OnDestroy {
       if (el) { el.style.display = 'none'; }
     });
     this.toast.success('Booking confirmed!', 'Your reservation has been saved. See you there!');
-    this.router.navigate(['/customerviewbooking']);
+    this.router.navigate(['/customer-view-booking']);
   }
 
   cancel(): void {
-    this.router.navigate(['/customerviewresort']);
+    this.router.navigate(['/customer-view-resort']);
   }
 
   ngOnDestroy(): void {

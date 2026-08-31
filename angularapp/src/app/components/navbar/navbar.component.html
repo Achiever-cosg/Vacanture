@@ -41,26 +41,26 @@
               (click)="isMenuOpen=false">🏨 View Resorts</a>
           </div>
         </div>
-        <a class="nav-link" routerLink="/adminviewbooking" routerLinkActive="active"
+        <a class="nav-link" routerLink="/admin-view-booking" routerLinkActive="active"
           (click)="isMenuOpen=false">Bookings</a>
-        <a class="nav-link" routerLink="/adminviewreview" routerLinkActive="active"
+        <a class="nav-link" routerLink="/admin-view-review" routerLinkActive="active"
           (click)="isMenuOpen=false">Reviews</a>
       </ng-container>
 
       <!-- Customer links -->
       <ng-container *ngIf="getRole() === 'Customer'">
-        <a class="nav-link" routerLink="/customerviewresort" routerLinkActive="active"
+        <a class="nav-link" routerLink="/customer-view-resort" routerLinkActive="active"
           (click)="isMenuOpen=false">Resorts</a>
-        <a class="nav-link" routerLink="/customerviewbooking" routerLinkActive="active"
+        <a class="nav-link" routerLink="/customer-view-booking" routerLinkActive="active"
           (click)="isMenuOpen=false">My Bookings</a>
         <div class="nav-dropdown">
           <button class="nav-link dropdown-trigger">
             Reviews <span class="caret">▾</span>
           </button>
           <div class="dropdown-panel">
-            <a class="dropdown-item" routerLink="/addreview"
+            <a class="dropdown-item" routerLink="/add-review"
               (click)="isMenuOpen=false">✍️ Add Review</a>
-            <a class="dropdown-item" routerLink="/customerviewreview"
+            <a class="dropdown-item" routerLink="/customer-view-review"
               (click)="isMenuOpen=false">📋 My Reviews</a>
           </div>
         </div>
