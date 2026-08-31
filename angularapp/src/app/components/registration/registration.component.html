@@ -24,7 +24,7 @@
       <div class="form-group mb-3">
         <label for="password">Password</label>
         <input type="password" id="password" name="password" class="form-control"
-          [(ngModel)]="model.Password" required minlength="8"
+          [(ngModel)]="password" required minlength="8"
           #passwordRef="ngModel"
           [ngClass]="{'is-invalid': passwordRef.invalid && (passwordRef.dirty || passwordRef.touched)}">
         <div class="invalid-feedback">Password must be at least 8 characters.</div>
@@ -35,8 +35,8 @@
         <input type="password" id="confirmPassword" name="confirmPassword" class="form-control"
           [(ngModel)]="confirmPassword" required
           #confirmRef="ngModel"
-          [ngClass]="{'is-invalid': confirmRef.dirty && confirmPassword !== model.Password}">
-        <div *ngIf="confirmRef.dirty && confirmPassword !== model.Password" class="invalid-feedback d-block">
+          [ngClass]="{'is-invalid': confirmRef.dirty && confirmPassword !== password}">
+        <div *ngIf="confirmRef.dirty && confirmPassword !== password" class="invalid-feedback d-block">
           Passwords do not match.
         </div>
       </div>
@@ -44,14 +44,30 @@
       <div class="form-group mb-3">
         <label for="mobileNumber">Mobile Number</label>
         <input type="tel" id="mobileNumber" name="mobileNumber" class="form-control"
-          [(ngModel)]="model.MobileNumber"
-          pattern="[0-9]{10,15}">
+          [(ngModel)]="model.MobileNumber" required
+          #mobileRef="ngModel"
+          pattern="[0-9]{10,15}"
+          [ngClass]="{'is-invalid': mobileRef.invalid && (mobileRef.dirty || mobileRef.touched)}">
+        <div class="invalid-feedback">Mobile number must be 10-15 digits.</div>
+      </div>
+
+      <div class="form-group mb-3">
+        <label for="userRole">Select Role</label>
+        <select id="userRole" name="userRole" class="form-control"
+          [(ngModel)]="model.UserRole" required
+          #roleRef="ngModel"
+          [ngClass]="{'is-invalid': roleRef.invalid && (roleRef.dirty || roleRef.touched)}">
+          <option value="Admin">Admin</option>
+          <option value="Customer">Customer</option>
+        </select>
+        <div class="invalid-feedback">Please select a role.</div>
       </div>
 
       <br>
       <button type="submit" class="btn btn-primary"
-        [disabled]="registrationForm.invalid || confirmPassword !== model.Password">
-        Register
+        [disabled]="registrationForm.invalid || confirmPassword !== password || isLoading">
+        <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-2"></span>
+        {{ isLoading ? 'Registering...' : 'Register' }}
       </button>
     </form>
     <a routerLink="/login" class="btn btn-link">Back to Login</a>

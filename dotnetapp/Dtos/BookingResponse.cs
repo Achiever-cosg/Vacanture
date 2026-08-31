@@ -21,4 +21,6 @@ public sealed record BookingResponse
     public required long ResortId { get; init; }
 
     public required string ResortName { get; init; }
+    
+    public required string ResortLocation { get; init; }
 }

@@ -39,6 +39,7 @@ export class AddBookingComponent implements OnInit, OnDestroy {
 
   resortId: number;
   isLoading = false;
+  minDate: string;
   private destroy$ = new Subject<void>();
 
   constructor(
@@ -48,12 +49,16 @@ export class AddBookingComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private authService: AuthService,
     private toast: ToastService
-  ) {}
+  ) {
+    const today = new Date();
+    this.minDate = today.toISOString().split('T')[0];
+  }
 
   ngOnInit(): void {
     const decoded = this.authService.decodeToken();
     if (decoded) {
-      this.newBooking.UserId = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] as number;
+      const userIdClaim = decoded['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
+      this.newBooking.UserId = userIdClaim ? Number(userIdClaim) : 0;
     }
     this.route.params
       .pipe(takeUntil(this.destroy$))
@@ -63,11 +68,53 @@ export class AddBookingComponent implements OnInit, OnDestroy {
           this.resortService.getResortById(this.resortId)
             .pipe(takeUntil(this.destroy$))
             .subscribe({
-              next: (data: Resort) => { this.existingResort = data; },
+              next: (data: Resort) => { 
+                this.existingResort = data;
+                this.calculateTotalPrice();
+              },
               error: (err) => this.toast.httpError(err)
             });
         }
       });
+  }
+
+  calculateTotalPrice(): void {
+    if (this.newBooking.FromDate && this.newBooking.ToDate && 
+        this.newBooking.NoOfPersons > 0 && this.existingResort.Price) {
+      
+      const fromDate = new Date(this.newBooking.FromDate);
+      const toDate = new Date(this.newBooking.ToDate);
+      
+      const timeDiff = toDate.getTime() - fromDate.getTime();
+      const nights = Math.ceil(timeDiff / (1000 * 3600 * 24));
+      
+      if (nights > 0) {
+        this.newBooking.TotalPrice = (this.existingResort.Price || 0) * this.newBooking.NoOfPersons * nights;
+      } else {
+        this.newBooking.TotalPrice = 0;
+      }
+    } else {
+      this.newBooking.TotalPrice = 0;
+    }
+  }
+
+  getNights(): number {
+    if (this.newBooking.FromDate && this.newBooking.ToDate) {
+      const fromDate = new Date(this.newBooking.FromDate);
+      const toDate = new Date(this.newBooking.ToDate);
+      const timeDiff = toDate.getTime() - fromDate.getTime();
+      const nights = Math.ceil(timeDiff / (1000 * 3600 * 24));
+      return nights > 0 ? nights : 0;
+    }
+    return 0;
+  }
+
+  onDateChange(): void {
+    this.calculateTotalPrice();
+  }
+
+  onPersonsChange(): void {
+    this.calculateTotalPrice();
   }
 
   openDialog(): void {

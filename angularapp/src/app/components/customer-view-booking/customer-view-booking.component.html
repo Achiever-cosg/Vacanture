@@ -5,10 +5,11 @@
     <tr class="align-middle">
       <th class="text-center">S.No</th>
       <th class="text-center">Resort Name</th>
-      <th class="text-center">Address</th>
+      <th class="text-center">Resort Location</th>
+      <th class="text-center">Customer Address</th>
       <th class="text-center">No. of Persons</th>
-      <th class="text-center">From Date</th>
-      <th class="text-center">To Date</th>
+      <th class="text-center">Check-In</th>
+      <th class="text-center">Check-Out</th>
       <th class="text-center">Total Price</th>
       <th class="text-center">Status</th>
       <th class="text-center">Actions</th>
@@ -17,15 +18,29 @@
   <tbody>
     <tr *ngFor="let m of bookings; let i = index">
       <td class="text-center">{{ i + 1 }}</td>
-      <td class="text-center">{{ m.Resort?.ResortName }}</td>
+      <td class="text-center">{{ m.ResortName || 'N/A' }}</td>
+      <td class="text-center">{{ m.ResortLocation || 'N/A' }}</td>
       <td class="text-center">{{ m.Address }}</td>
       <td class="text-center">{{ m.NoOfPersons }}</td>
       <td class="text-center">{{ m.FromDate | date:'dd-MM-yyyy' }}</td>
       <td class="text-center">{{ m.ToDate | date:'dd-MM-yyyy' }}</td>
-      <td class="text-center">{{ m.TotalPrice }}</td>
-      <td class="text-center">{{ m.Status }}</td>
+      <td class="text-center">₹{{ m.TotalPrice }}</td>
       <td class="text-center">
-        <button (click)="deleteBooking(m.BookingId)" class="btn btn-danger btn-sm">Cancel</button>
+        <span [class]="'badge ' + (m.Status === 'Confirmed' ? 'bg-success' : m.Status === 'Cancelled' ? 'bg-danger' : 'bg-warning')">
+          {{ m.Status }}
+        </span>
+      </td>
+      <td class="text-center">
+        <button (click)="deleteBooking(m.BookingId)" 
+          class="btn btn-danger btn-sm" 
+          [disabled]="m.Status === 'Cancelled'">
+          {{ m.Status === 'Cancelled' ? 'Cancelled' : 'Cancel Booking' }}
+        </button>
+      </td>
+    </tr>
+    <tr *ngIf="bookings.length === 0">
+      <td colspan="10" class="text-center text-muted py-4">
+        <i>No bookings found. Start exploring resorts to make your first booking!</i>
       </td>
     </tr>
   </tbody>

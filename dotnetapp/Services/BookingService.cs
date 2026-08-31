@@ -103,6 +103,7 @@ namespace dotnetapp.Services
 
             var booking = req.ToEntity(userId);
             booking.TotalPrice = totalPrice;
+            booking.Resort = resort;
 
             _context.Bookings.Add(booking);
             resort.Capacity -= req.NoOfPersons;

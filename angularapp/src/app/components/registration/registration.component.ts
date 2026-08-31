@@ -12,11 +12,11 @@ import { ToastService } from 'src/app/services/toast.service';
 export class RegistrationComponent {
   model: User = {
     Email: '',
-    Password: '',
     UserName: '',
     MobileNumber: '',
-    UserRole: 'Customer'
+    UserRole: 'Customer'  // Default to Customer
   };
+  password = '';  // Separate password field (not in User model)
   confirmPassword = '';
   isLoading = false;
 
@@ -27,12 +27,19 @@ export class RegistrationComponent {
   ) {}
 
   OnSubmit(): void {
-    if (this.model.Password !== this.confirmPassword) {
+    if (this.password !== this.confirmPassword) {
       this.toast.warning('Passwords do not match', 'Please make sure both password fields are identical.');
       return;
     }
     this.isLoading = true;
-    this.authService.register(this.model).subscribe({
+    
+    // Create registration payload with password
+    const registrationData = {
+      ...this.model,
+      Password: this.password
+    };
+    
+    this.authService.register(registrationData as any).subscribe({
       next: () => {
         this.isLoading = false;
         this.toast.success('Account created!', 'You can now sign in with your new account.');

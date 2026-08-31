@@ -11,7 +11,7 @@ public static class Mappers
         Email          = user.Email          ?? string.Empty,
         UserName       = user.UserName       ?? string.Empty,
         MobileNumber   = user.MobileNumber   ?? string.Empty,
-        UserRole       = user.UserRole       ?? string.Empty,
+        UserRole       = user.UserRole,
     };
 
     public static User ToEntity(this UserRegisterRequest req) => new()
@@ -59,16 +59,17 @@ public static class Mappers
 
     public static BookingResponse ToResponse(this Booking booking) => new()
     {
-        BookingId   = booking.BookingId   ?? 0,
-        NoOfPersons = booking.NoOfPersons ?? 0,
-        FromDate    = booking.FromDate    ?? default,
-        ToDate      = booking.ToDate      ?? default,
-        Status      = booking.Status      ?? string.Empty,
-        TotalPrice  = booking.TotalPrice  ?? 0,
-        Address     = booking.Address     ?? string.Empty,
-        UserId      = booking.UserId      ?? 0,
-        ResortId    = booking.ResortId    ?? 0,
-        ResortName  = booking.Resort?.ResortName ?? string.Empty,
+        BookingId      = booking.BookingId   ?? 0,
+        NoOfPersons    = booking.NoOfPersons ?? 0,
+        FromDate       = booking.FromDate    ?? default,
+        ToDate         = booking.ToDate      ?? default,
+        Status         = booking.Status      ?? string.Empty,
+        TotalPrice     = booking.TotalPrice  ?? 0,
+        Address        = booking.Address     ?? string.Empty,
+        UserId         = booking.UserId      ?? 0,
+        ResortId       = booking.ResortId    ?? 0,
+        ResortName     = booking.Resort?.ResortName ?? string.Empty,
+        ResortLocation = booking.Resort?.ResortLocation ?? string.Empty,
     };
 
     public static Booking ToEntity(this BookingCreateRequest req, long userId) => new()

@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace dotnetapp.Models
 {
@@ -11,7 +12,9 @@ namespace dotnetapp.Models
         public string? Password { get; set; }
         public string? UserName { get; set; }
         public string? MobileNumber { get; set; }
-        public string? UserRole { get; set; }
+        
+        [Column(TypeName = "nvarchar(32)")]
+        public UserRole UserRole { get; set; }
     }
 }
 

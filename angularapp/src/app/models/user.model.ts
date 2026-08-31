@@ -1,9 +1,8 @@
 export interface User
 {
     UserId?:number;
-    Email ?: string;
-    Password ?: string;
-    UserName ?: string;
+    Email?: string;
+    UserName?: string;
     MobileNumber?:string;
-    UserRole ?: string;
+    UserRole?: 'Admin' | 'Customer';  // Enum values only
 }

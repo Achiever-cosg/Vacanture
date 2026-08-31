@@ -22,7 +22,7 @@ public sealed class JwtTokenService
         {
             new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()!),
             new Claim(ClaimTypes.Email, user.Email!),
-            new Claim(ClaimTypes.Role, user.UserRole!),
+            new Claim(ClaimTypes.Role, user.UserRole.ToString()),
             new Claim(ClaimTypes.Name, user.UserName!),
         };
         var token = new JwtSecurityToken(

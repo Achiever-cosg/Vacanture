@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using dotnetapp.Models;
 
 namespace dotnetapp.Dtos;
 
@@ -22,6 +23,5 @@ public sealed record UserRegisterRequest
     public required string MobileNumber { get; init; }
 
     [Required]
-    [StringLength(32)]
-    public required string UserRole { get; init; }
+    public required UserRole UserRole { get; init; }
 }

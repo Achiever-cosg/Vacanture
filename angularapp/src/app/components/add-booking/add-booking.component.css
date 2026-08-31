@@ -1,15 +1,15 @@
 .booking-wrapper {
-  max-width: 600px;
+  max-width: 700px;
   margin: 40px auto;
-  padding: 0 16px;
+  padding: 0 20px;
 }
 
 .booking-card {
   background: #ffffff;
   border: 1px solid rgba(13,148,136,0.1);
-  border-radius: 22px;
-  box-shadow: 0 10px 40px rgba(13,148,136,0.1);
-  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(13,148,136,0.08);
+  padding: 35px;
 }
 
 .booking-card h2 {
@@ -18,9 +18,9 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  font-size: 1.6rem;
+  font-size: 1.75rem;
   font-weight: 700;
-  margin-bottom: 28px;
+  margin-bottom: 25px;
   text-align: center;
 }
 
@@ -28,16 +28,21 @@
   background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%);
   border: 1px solid #99f6e4;
   border-radius: 12px;
-  padding: 18px 20px;
-  margin-bottom: 26px;
+  padding: 20px;
+  margin-bottom: 30px;
 }
 
 .resort-info-box .info-row {
   display: flex;
   justify-content: space-between;
-  font-size: 0.875rem;
-  padding: 4px 0;
+  font-size: 0.9rem;
+  padding: 8px 0;
   color: #475569;
+  border-bottom: 1px solid rgba(13, 148, 136, 0.1);
+}
+
+.resort-info-box .info-row:last-child {
+  border-bottom: none;
 }
 
 .resort-info-box .info-row span:first-child {
@@ -45,56 +50,152 @@
   color: #0f766e;
 }
 
-.form-group { margin-bottom: 18px; }
+.resort-info-box .info-row span:last-child {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.form-group { 
+  margin-bottom: 20px; 
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.form-control {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.form-control:disabled {
+  background-color: #f8fafc;
+  color: #64748b;
+}
 
 .btn-book {
   background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
   border: none;
   color: #fff;
-  padding: 13px;
+  padding: 13px 20px;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
   border-radius: 10px;
-  width: 100%;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.3px;
   box-shadow: 0 4px 14px rgba(13,148,136,0.3);
   transition: all 0.2s ease;
-  margin-top: 8px;
   cursor: pointer;
 }
+
 .btn-book:hover:not(:disabled) {
   background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
   transform: translateY(-2px);
   box-shadow: 0 7px 20px rgba(13,148,136,0.4);
 }
-.btn-book:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-book:disabled { 
+  opacity: 0.6; 
+  cursor: not-allowed;
+  transform: none;
+}
 
 .modal {
   display: none;
   position: fixed;
   z-index: 1050;
   inset: 0;
-  background: rgba(15,23,42,0.5);
-  backdrop-filter: blur(3px);
+  background: rgba(15,23,42,0.6);
+  backdrop-filter: blur(4px);
 }
 
 .modal-content {
   background: #fff;
-  margin: 13% auto;
-  padding: 34px;
+  margin: 10% auto;
+  padding: 40px;
   border-radius: 20px;
   border: none;
-  width: 90%; max-width: 420px;
+  width: 90%; 
+  max-width: 450px;
   text-align: center;
-  box-shadow: 0 16px 48px rgba(0,0,0,0.15);
-  animation: popIn 0.22s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  animation: popIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
 }
 
 @keyframes popIn {
-  from { opacity: 0; transform: scale(0.92); }
-  to   { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: scale(0.9) translateY(-20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
 }
 
-.modal-content h2 { font-size: 1.25rem; font-weight: 700; color: #1e293b; margin-bottom: 8px; }
-.modal-content p  { color: #64748b; font-size: 0.88rem; margin-bottom: 22px; }
-.success-icon { font-size: 2.8rem; margin-bottom: 10px; }
+.modal-content h2 { 
+  font-size: 1.4rem; 
+  font-weight: 700; 
+  color: #1e293b; 
+  margin-bottom: 12px; 
+}
+
+.modal-content p  { 
+  color: #64748b; 
+  font-size: 0.95rem; 
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.modal-content p strong {
+  color: #0d9488;
+  font-size: 1.1rem;
+}
+
+.success-icon { 
+  font-size: 3.5rem; 
+  margin-bottom: 15px;
+  animation: scaleIn 0.4s ease;
+}
+
+@keyframes scaleIn {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .booking-wrapper {
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+  
+  .booking-card {
+    padding: 25px 20px;
+  }
+  
+  .booking-card h2 {
+    font-size: 1.4rem;
+  }
+  
+  .resort-info-box {
+    padding: 15px;
+  }
+  
+  .resort-info-box .info-row {
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 0;
+  }
+  
+  .modal-content {
+    margin: 20% auto;
+    padding: 30px 20px;
+  }
+}

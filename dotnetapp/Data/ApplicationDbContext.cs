@@ -24,7 +24,10 @@ namespace dotnetapp.Data
                 e.HasIndex(u => u.Email).IsUnique();
                 e.Property(u => u.Password).IsRequired();
                 e.Property(u => u.UserName).IsRequired().HasMaxLength(128);
-                e.Property(u => u.UserRole).IsRequired().HasMaxLength(32);
+                e.Property(u => u.UserRole)
+                    .IsRequired()
+                    .HasConversion<string>()
+                    .HasMaxLength(32);
             });
 
             b.Entity<Resort>(e =>

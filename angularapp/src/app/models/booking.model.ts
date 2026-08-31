@@ -10,8 +10,10 @@ export interface Booking
     Status:string;
     TotalPrice:number;
     Address:string;
-    UserId:number;
+    UserId?:number;
     User?:User;
     ResortId?:number;
     Resort?:Resort;
+    ResortName?:string;       
+    ResortLocation?:string;    
 }
